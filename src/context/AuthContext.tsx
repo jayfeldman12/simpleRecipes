@@ -22,6 +22,7 @@ interface AuthContextType {
   login: (username: string, password: string) => Promise<void>;
   logout: () => void;
   clearError: () => void;
+  updateUser: (updates: Partial<AuthUser>) => void;
 }
 
 // Create the context with a default value
@@ -134,6 +135,16 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     setError(null);
   };
 
+  // Merge updated fields (e.g. a new username) into the stored user
+  const updateUser = (updates: Partial<AuthUser>) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      const next = { ...prev, ...updates, token: updates.token || prev.token };
+      localStorage.setItem("user", JSON.stringify(next));
+      return next;
+    });
+  };
+
   // Create the context value
   const value = {
     user,
@@ -143,6 +154,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     login,
     logout,
     clearError,
+    updateUser,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

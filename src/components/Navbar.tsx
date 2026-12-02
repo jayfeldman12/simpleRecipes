@@ -112,7 +112,16 @@ const Navbar = () => {
           <div className="hidden sm:ml-6 sm:flex sm:items-center">
             {user ? (
               <div className="flex items-center space-x-4">
-                <span className="text-sm text-gray-700">{user.username}</span>
+                <NavLink
+                  href="/profile"
+                  className={`text-sm ${
+                    router.pathname === "/profile"
+                      ? "font-medium text-gray-900"
+                      : "text-gray-700 hover:text-indigo-600"
+                  }`}
+                >
+                  {user.username}
+                </NavLink>
                 <button
                   onClick={handleLogout}
                   className="text-sm font-medium text-indigo-600 hover:text-indigo-500 focus:outline-none"
@@ -235,6 +244,16 @@ const Navbar = () => {
                   {user.username}
                 </p>
               </div>
+              <NavLink
+                href="/profile"
+                className={`block px-4 py-2 text-base font-medium ${
+                  router.pathname === "/profile"
+                    ? "text-indigo-700 bg-indigo-50"
+                    : "text-gray-500 hover:text-gray-800 hover:bg-gray-100"
+                }`}
+              >
+                Profile
+              </NavLink>
               <button
                 onClick={handleLogout}
                 className="block w-full text-left px-4 py-2 text-base font-medium text-gray-500 hover:text-gray-800 hover:bg-gray-100"

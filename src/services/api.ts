@@ -100,6 +100,30 @@ export const authAPI = {
 
     return handleResponse<User>(response);
   },
+
+  // Update username and/or password
+  updateProfile: async (data: {
+    username?: string;
+    currentPassword?: string;
+    newPassword?: string;
+  }): Promise<User> => {
+    const token = getAuthToken();
+
+    if (!token) {
+      throw new Error("Authentication required");
+    }
+
+    const response = await fetch(`${API_URL}/users/profile`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    });
+
+    return handleResponse<User>(response);
+  },
 };
 
 // Recipe API calls
